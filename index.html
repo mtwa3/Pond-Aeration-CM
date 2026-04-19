@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pond Aeration">
+<title>Solar Pond Aeration – Hakko 40L Build</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: #0a1628;
+    color: #e0f0ff;
+    font-family: 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 16px env(safe-area-inset-left);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(0,80,160,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(0,40,100,0.3) 0%, transparent 50%);
+  }
+
+  /* === Mobile-first Typography === */
+  h1 {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 4px;
+    text-align: center;
+    padding: 0 12px;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #4a90c4;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    text-align: center;
+    padding: 0 12px;
+    line-height: 1.4;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding: 0 12px;
+  }
+
+  .badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  .badge-green {
+    background: linear-gradient(90deg, #065f46, #047857);
+    border: 1px solid #34d399;
+    color: #6ee7b7;
+  }
+
+  .badge-blue {
+    background: linear-gradient(90deg, #1e3a5f, #1e4f8a);
+    border: 1px solid #7dd3fc;
+    color: #bae6fd;
+  }
+
+  /* === Layout - Mobile Optimized === */
+  .layout-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 1100px;
+    padding: 0 12px;
+  }
+
+  @media (min-width: 900px) {
+    .layout-wrap {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+
+  .pond-card {
+    background: rgba(10,30,60,0.85);
+    border: 1px solid rgba(100,180,255,0.2);
+    border-radius: 16px;
+    padding: 16px;
+    width: 100%;
+    max-width: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .pond-card h2 {
+    font-size: 0.7rem;
+    font-family: 'Share Tech Mono', monospace;
+    color: #4a90c4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-left: 4px;
+  }
+
+  /* === Side Panels Stack on Mobile === */
+  .side-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: auto;
+    max-width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .side-panels {
+      flex-wrap: wrap;
+      flex-direction: row;
+      min-width: 240px;
+      max-width: 300px;
+      flex: 1 1 240px;
+    }
+  }
+
+  .info-card {
+    background: rgba(10,30,60,0.85);
+    border: 1px solid rgba(100,180,255,0.18);
+    border-radius: 12px;
+    padding: 14px 14px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .info-card h3 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #4a90c4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(100,180,255,0.15);
+    padding-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  /* === Legend - Better Touch Targets === */
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.72rem;
+    color: #b8d8f0;
+    min-height: 32px;
+    padding: 4px 0;
+  }
+
+  .legend-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 900px) {
+    .legend-row {
+      font-size: 0.78rem;
+    }
+    .legend-icon {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  /* === Specs - Improved Readability === */
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    font-size: 0.7rem;
+    padding-left: 4px;
+  }
+
+  @media (min-width: 768px) {
+    .spec-row {
+      font-size: 0.76rem;
+    }
+  }
+
+  .spec-label { color: #7aa8c8; }
+  
+  .spec-value {
+    font-family: 'Share Tech Mono', monospace;
+    color: #7dd3fc;
+    font-size: 0.68rem;
+    text-align: right;
+    max-width: 60%;
+    word-wrap: break-word;
+  }
+
+  @media (min-width: 768px) {
+    .spec-value {
+      font-size: 0.72rem;
+    }
+  }
+
+  .spec-value.green { color: #4ade80; }
+
+  /* === Power Bars - Touch-Friendly === */
+  .power-bar-wrap { margin-top: 6px; margin-bottom: 10px; padding-left: 4px; }
+  
+  .power-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: #7aa8c8;
+    margin-bottom: 4px;
+  }
+
+  @media (min-width: 768px) {
+    .power-bar-label {
+      font-size: 0.68rem;
+    }
+  }
+
+  .power-bar-track {
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .power-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+
+  .bar-solar   { background: linear-gradient(90deg,#f59e0b,#fcd34d); width: 75%; }
+  .bar-use     { background: linear-gradient(90deg,#3b82f6,#7dd3fc); width: 50%; }
+  .bar-buffer  { background: linear-gradient(90deg,#10b981,#6ee7b7); width: 25%; }
+
+  /* === Expansion Card === */
+  .expand-card {
+    background: rgba(6,40,20,0.75);
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 12px;
+    padding: 14px 14px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .expand-card h3 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #34d399;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(52,211,153,0.2);
+    padding-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  .expand-step {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.7rem;
+    color: #a7f3d0;
+    align-items: flex-start;
+    min-height: 36px;
+  }
+
+  .step-num {
+    font-family: 'Share Tech Mono', monospace;
+    color: #34d399;
+    font-size: 0.68rem;
+    background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.3);
+    border-radius: 4px;
+    padding: 2px 8px;
+    flex-shrink: 0;
+    min-width: 24px;
+    text-align: center;
+  }
+
+  /* === Cross Section - Scrollable on Mobile === */
+  .cross-section {
+    background: rgba(10,30,60,0.85);
+    border: 1px solid rgba(100,180,255,0.18);
+    border-radius: 12px;
+    padding: 14px 14px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .cross-section h3 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: #4a90c4;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(100,180,255,0.15);
+    padding-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  .cross-section svg {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    overflow: visible;
+  }
+
+  @media (min-width: 768px) {
+    .cross-section svg {
+      max-height: none;
+    }
+  }
+
+  /* === Footer === */
+  .footer-note {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    color: #3a6a8a;
+    text-align: center;
+    margin-top: 16px;
+    padding: 0 12px;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  /* === Animations - Reduced for Battery === */
+  @keyframes bubble {
+    0%   { transform: translateY(0) scale(1); opacity: 0.85; }
+    100% { transform: translateY(-20px) scale(0.4); opacity: 0; }
+  }
+
+  .bubble {
+    animation: bubble 2.2s ease-out infinite;
+    will-change: transform, opacity;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+  .bubble:nth-child(2) { animation-delay: 0.7s; }
+  .bubble:nth-child(3) { animation-delay: 1.4s; }
+
+  @keyframes solar-glow {
+    0%,100% { filter: drop-shadow(0 0 4px #f59e0b88); }
+    50%      { filter: drop-shadow(0 0 12px #fcd34dcc); }
+  }
+
+  .solar-panel-group {
+    animation: solar-glow 3s ease-in-out infinite;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  @keyframes flow-dash { to { stroke-dashoffset: -20; } }
+  .flow-line { stroke-dasharray: 6 4; animation: flow-dash 1.4s linear infinite; }
+
+  @keyframes pulse-ring {
+    0%   { r: 18px; opacity: 0.55; }
+    100% { r: 40px; opacity: 0; }
+  }
+  .pulse-ring {
+    animation: pulse-ring 2.5s ease-out infinite;
+    will-change: r, opacity;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+
+  /* === SVG Responsive Scaling === */
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .pond-card svg {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    .pond-card svg {
+      max-height: 180px;
+    }
+    
+    .cross-section svg {
+      max-height: 160px;
+    }
+  }
+
+  /* === Reduced Motion Support === */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Solar Pond Aeration System</h1>
+<div class="subtitle">200 × 100 FT POND &nbsp;·&nbsp; ≤ 6 FT DEPTH &nbsp;·&nbsp; AUGUSTA, GA</div>
+<div class="badge-row">
+  <span class="badge badge-green">★ HAKKO AIR PUMP 40L · 40W PEAK</span>
+  <span class="badge badge-blue">1× 200W PANEL · 100Ah LiFePO₄</span>
+</div>
+
+<div class="layout-wrap">
+
+  <!-- ═══ POND TOP-DOWN ═══ -->
+  <div class="pond-card">
+    <h2>▸ Top-Down Layout</h2>
+    <svg width="100%" height="auto" viewBox="0 0 520 290" style="display:block; max-height: 280px;">
+      <defs>
+        <radialGradient id="pondGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#0e4f8a" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#062040"/>
+        </radialGradient>
+        <radialGradient id="diffGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#7dd3fc"/>
+          <stop offset="100%" stop-color="#2563eb"/>
+        </radialGradient>
+        <radialGradient id="circGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="#7dd3fc" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Shore -->
+      <rect x="8" y="28" width="504" height="254" rx="16" fill="#1a3a1a" opacity="0.5"/>
+      <!-- Pond -->
+      <rect x="22" y="38" width="476" height="234" rx="12" fill="url(#pondGrad)" stroke="#1e6aa8" stroke-width="1.5"/>
+
+      <!-- Ripple rings -->
+      <ellipse cx="260" cy="155" rx="175" ry="82" fill="none" stroke="#1e6aa8" stroke-width="0.5" opacity="0.3"/>
+      <ellipse cx="260" cy="155" rx="110" ry="52" fill="none" stroke="#1e6aa8" stroke-width="0.5" opacity="0.2"/>
+      <ellipse cx="260" cy="155" rx="55"  ry="26" fill="none" stroke="#1e6aa8" stroke-width="0.5" opacity="0.15"/>
+
+      <!-- Dimension labels -->
+      <line x1="22" y1="26" x2="498" y2="26" stroke="#4a90c4" stroke-width="0.8" opacity="0.6"/>
+      <line x1="22" y1="22" x2="22"  y2="30" stroke="#4a90c4" stroke-width="0.8" opacity="0.6"/>
+      <line x1="498" y1="22" x2="498" y2="30" stroke="#4a90c4" stroke-width="0.8" opacity="0.6"/>
+      <text x="260" y="21" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#7dd3fc">200 ft</text>
+      <line x1="508" y1="38"  x2="508" y2="272" stroke="#4a90c4" stroke-width="0.8" opacity="0.6"/>
+      <line x1="504" y1="38"  x2="512" y2="38"  stroke="#4a90c4" stroke-width="0.8" opacity="0.6"/>
+      <line x1="504" y1="272" x2="512" y2="272" stroke="#4a90c4" stroke-width="0.8" opacity="0.6"/>
+      <text x="517" y="158" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#7dd3fc" transform="rotate(90,517,158)">100 ft</text>
+
+      <!-- Circulation glow -->
+      <ellipse cx="260" cy="155" rx="170" ry="80" fill="url(#circGrad)"/>
+
+      <!-- Airline tubing: shore → center diffuser -->
+      <line x1="88" y1="155" x2="242" y2="155" stroke="#7dd3fc" stroke-width="1.4" opacity="0.6" class="flow-line"/>
+
+      <!-- ── SINGLE DIFFUSER CENTER ── -->
+      <g transform="translate(260,155)" filter="url(#glow)">
+        <circle class="pulse-ring" cx="0" cy="0" r="18" fill="none" stroke="#7dd3fc" stroke-width="1.2"/>
+        <circle class="pulse-ring" cx="0" cy="0" r="18" fill="none" stroke="#7dd3fc" stroke-width="1.2" style="animation-delay:1.25s"/>
+        <circle cx="0" cy="0" r="16" fill="#0e3060" stroke="#7dd3fc" stroke-width="2"/>
+        <circle cx="0" cy="0" r="9"  fill="url(#diffGrad)" opacity="0.9"/>
+        <text x="0" y="28" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8.5" fill="#7dd3fc">DIFFUSER</text>
+        <text x="0" y="38" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7" fill="#4a90c4">(CENTER)</text>
+        <circle class="bubble" cx="-4" cy="-9"  r="2.5" fill="#bfefff" opacity="0.8"/>
+        <circle class="bubble" cx="4"  cy="-11" r="2"   fill="#bfefff" opacity="0.8"/>
+        <circle class="bubble" cx="0"  cy="-7"  r="2"   fill="#bfefff" opacity="0.8"/>
+      </g>
+
+      <!-- ── SINGLE 200W SOLAR PANEL ── -->
+      <g class="solar-panel-group">
+        <rect x="14" y="38" width="54" height="32" rx="2" fill="#1a3000" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="32" y1="38" x2="32" y2="70" stroke="#f59e0b" stroke-width="0.5" opacity="0.45"/>
+        <line x1="50" y1="38" x2="50" y2="70" stroke="#f59e0b" stroke-width="0.5" opacity="0.45"/>
+        <line x1="14" y1="52" x2="68" y2="52" stroke="#f59e0b" stroke-width="0.5" opacity="0.45"/>
+        <text x="41" y="32" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7.5" fill="#fcd34d">1× 200W PANEL</text>
+      </g>
+
+      <!-- Wire: panel → MPPT -->
+      <line x1="41" y1="70" x2="41" y2="86" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="2,2" opacity="0.7"/>
+
+      <!-- Equipment box -->
+      <rect x="8" y="86" width="72" height="72" rx="4" fill="#0a180a" stroke="#4a7a20" stroke-width="1"/>
+
+      <!-- MPPT -->
+      <rect x="13" y="92" width="28" height="13" rx="2" fill="#0a1a2a" stroke="#7dd3fc" stroke-width="0.9"/>
+      <text x="27" y="102" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#7dd3fc">MPPT 15A</text>
+
+      <!-- Inverter -->
+      <rect x="45" y="92" width="28" height="13" rx="2" fill="#0a1a2a" stroke="#7dd3fc" stroke-width="0.9"/>
+      <text x="59" y="102" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#7dd3fc">INV 300W</text>
+
+      <!-- Hakko label -->
+      <rect x="13" y="110" width="60" height="13" rx="2" fill="#1a3a0a" stroke="#4ade80" stroke-width="0.9"/>
+      <text x="43" y="120" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#4ade80">HAKKO 40L · 40W</text>
+
+      <!-- Battery -->
+      <rect x="13" y="128" width="60" height="13" rx="2" fill="#1a2a0a" stroke="#86efac" stroke-width="0.9"/>
+      <text x="43" y="138" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#86efac">LiFePO₄ 100Ah</text>
+
+      <text x="44" y="153" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5" fill="#4a7a20">NEMA 4X ENCLOSURE</text>
+
+      <!-- Conduit: equip → pond -->
+      <line x1="80" y1="130" x2="88" y2="155" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.6"/>
+
+      <!-- "DIRECT RUN" label -->
+      <rect x="100" y="143" width="82" height="14" rx="3" fill="rgba(6,40,20,0.85)" stroke="#34d399" stroke-width="0.8"/>
+      <text x="141" y="153" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7" fill="#34d399">DIRECT RUN — NO MANIFOLD</text>
+
+      <!-- Compass -->
+      <text x="490" y="270" font-family="Share Tech Mono,monospace" font-size="9" fill="#4a90c4" text-anchor="middle">N↑</text>
+
+      <!-- Scale bar -->
+      <line x1="370" y1="268" x2="450" y2="268" stroke="#4a90c4" stroke-width="1" opacity="0.6"/>
+      <line x1="370" y1="265" x2="370" y2="271" stroke="#4a90c4" stroke-width="1" opacity="0.6"/>
+      <line x1="450" y1="265" x2="450" y2="271" stroke="#4a90c4" stroke-width="1" opacity="0.6"/>
+      <text x="410" y="280" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7.5" fill="#4a90c4">~33 ft</text>
+    </svg>
+  </div>
+
+  <!-- ═══ SIDE PANELS ═══ -->
+  <div class="side-panels">
+
+    <!-- Legend -->
+    <div class="info-card">
+      <h3>▸ Legend</h3>
+      <div class="legend-row">
+        <svg class="legend-icon" viewBox="0 0 26 26"><circle cx="13" cy="13" r="9" fill="#0e3060" stroke="#7dd3fc" stroke-width="2"/><circle cx="13" cy="13" r="5" fill="#2563eb"/></svg>
+        Bottom Diffuser (center pond)
+      </div>
+      <div class="legend-row">
+        <svg class="legend-icon" viewBox="0 0 26 26"><rect x="5" y="6" width="16" height="14" rx="2" fill="#1a3000" stroke="#f59e0b" stroke-width="1.5"/><line x1="13" y1="6" x2="13" y2="20" stroke="#f59e0b" stroke-width="0.6" opacity="0.5"/><line x1="5" y1="13" x2="21" y2="13" stroke="#f59e0b" stroke-width="0.6" opacity="0.5"/></svg>
+        1× 200W Solar Panel
+      </div>
+      <div class="legend-row">
+        <svg class="legend-icon" viewBox="0 0 26 26"><rect x="3" y="9" width="18" height="9" rx="3" fill="#1a3a0a" stroke="#4ade80" stroke-width="1.5"/><rect x="21" y="12" width="3" height="3" rx="1" fill="#4ade80"/></svg>
+        Hakko 40L Compressor
+      </div>
+      <div class="legend-row">
+        <svg class="legend-icon" viewBox="0 0 26 26"><rect x="3" y="9" width="18" height="9" rx="3" fill="#1a2a0a" stroke="#86efac" stroke-width="1.5"/><rect x="21" y="12" width="3" height="3" rx="1" fill="#86efac"/></svg>
+        100Ah LiFePO₄ Battery
+      </div>
+      <div class="legend-row">
+        <svg class="legend-icon" viewBox="0 0 26 26"><line x1="3" y1="13" x2="23" y2="13" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="4,2"/></svg>
+        Direct Airline (no manifold)
+      </div>
+      <div class="legend-row">
+        <svg class="legend-icon" viewBox="0 0 26 26"><line x1="3" y1="13" x2="23" y2="13" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,2"/></svg>
+        DC Power / Conduit
+      </div>
+    </div>
+
+    <!-- Specs -->
+    <div class="info-card">
+      <h3>▸ Final System Specs</h3>
+      <div class="spec-row"><span class="spec-label">Compressor</span><span class="spec-value green">Hakko 40L</span></div>
+      <div class="spec-row"><span class="spec-label">Peak Draw</span><span class="spec-value green">40W</span></div>
+      <div class="spec-row"><span class="spec-label">Daily Usage</span><span class="spec-value green">~1,150 Wh</span></div>
+      <div class="spec-row"><span class="spec-label">Solar Panel</span><span class="spec-value green">1× 200W mono</span></div>
+      <div class="spec-row"><span class="spec-label">Daily Production</span><span class="spec-value green">~760 Wh</span></div>
+      <div class="spec-row"><span class="spec-label">Battery</span><span class="spec-value green">100Ah LiFePO₄</span></div>
+      <div class="spec-row"><span class="spec-label">Usable Capacity</span><span class="spec-value green">~960 Wh</span></div>
+      <div class="spec-row"><span class="spec-label">Night Reserve</span><span class="spec-value green">12+ Hours</span></div>
+      <div class="spec-row"><span class="spec-label">MPPT Controller</span><span class="spec-value">Victron 75/15</span></div>
+      <div class="spec-row"><span class="spec-label">Inverter</span><span class="spec-value">300W pure sine</span></div>
+      <div class="spec-row"><span class="spec-label">Est. Total Cost</span><span class="spec-value green">~$770–1,200</span></div>
+    </div>
+
+    <!-- Power budget -->
+    <div class="info-card">
+      <h3>▸ Daily Power Budget</h3>
+      <div class="power-bar-wrap">
+        <div class="power-bar-label"><span>Solar Production</span><span>~760 Wh</span></div>
+        <div class="power-bar-track"><div class="power-bar-fill bar-solar"></div></div>
+      </div>
+      <div class="power-bar-wrap">
+        <div class="power-bar-label"><span>System Draw</span><span>~1,150 Wh</span></div>
+        <div class="power-bar-track"><div class="power-bar-fill bar-use"></div></div>
+      </div>
+      <div class="power-bar-wrap">
+        <div class="power-bar-label"><span>Nightly Battery Draw</span><span>~480 Wh</span></div>
+        <div class="power-bar-track"><div class="power-bar-fill bar-buffer"></div></div>
+      </div>
+      <div style="font-size:0.62rem;color:#4a90c4;font-family:'Share Tech Mono',monospace;margin-top:8px;line-height:1.5;padding-left:4px;">
+        ★ Battery covers the full night cycle.<br>
+        200W panel recharges fully during peak sun.
+      </div>
+    </div>
+
+    <!-- Expansion path -->
+    <div class="expand-card">
+      <h3>▸ Future Expansion Path</h3>
+      <div class="expand-step"><span class="step-num">+1</span>Add 2nd 200W panel for full daily surplus</div>
+      <div class="expand-step"><span class="step-num">+2</span>Upgrade to 200Ah battery for more reserve</div>
+      <div class="expand-step"><span class="step-num">+3</span>Add manifold + 2nd compressor</div>
+      <div class="expand-step"><span class="step-num">+4</span>Add diffusers D2–D4 for full coverage</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ CROSS-SECTION ═══ -->
+<div style="width:100%;padding: 0 12px;">
+<div class="cross-section">
+  <h3>▸ Side Cross-Section View (not to scale)</h3>
+  <svg viewBox="0 0 700 140" style="display:block;">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#0a1628"/>
+        <stop offset="100%" stop-color="#1a3a20"/>
+      </linearGradient>
+      <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#0e4f8a" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#062040"/>
+      </linearGradient>
+      <radialGradient id="circG" cx="50%" cy="100%" r="80%">
+        <stop offset="0%"   stop-color="#7dd3fc" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+      </radialGradient>
+      <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#4a90c4" opacity="0.7"/>
+      </marker>
+    </defs>
+
+    <rect x="0" y="0" width="700" height="140" fill="url(#skyG)"/>
+
+    <!-- Shore banks -->
+    <rect x="0"   y="54" width="88"  height="86" fill="#1a3a1a" opacity="0.8"/>
+    <rect x="612" y="54" width="88"  height="86" fill="#1a3a1a" opacity="0.8"/>
+
+    <!-- Water -->
+    <rect x="88" y="34" width="524" height="76" fill="url(#waterG)" opacity="0.95"/>
+    <line x1="88" y1="34" x2="612" y2="34" stroke="#4fc3f7" stroke-width="1.5" opacity="0.7"/>
+    <text x="350" y="28" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7.5" fill="#4fc3f7">WATER SURFACE</text>
+
+    <!-- Sediment -->
+    <rect x="88" y="106" width="524" height="8" rx="2" fill="#3d2a10" opacity="0.7"/>
+    <text x="350" y="122" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7" fill="#7a5a30">SEDIMENT LAYER</text>
+
+    <!-- Depth arrow -->
+    <line x1="638" y1="34" x2="638" y2="106" stroke="#4a90c4" stroke-width="1" marker-end="url(#arr)"/>
+    <text x="656" y="73" font-family="Share Tech Mono,monospace" font-size="8" fill="#7dd3fc">6 ft</text>
+
+    <!-- Circulation column -->
+    <ellipse cx="350" cy="70" rx="92" ry="34" fill="url(#circG)"/>
+    <text x="350" y="45" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="7" fill="#7dd3fc">FULL CIRCULATION COLUMN</text>
+    <path d="M292,103 Q272,70 292,38" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3,2" opacity="0.4" marker-end="url(#arr)"/>
+    <path d="M408,103 Q428,70 408,38" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3,2" opacity="0.4" marker-end="url(#arr)"/>
+
+    <!-- Single solar panel -->
+    <g class="solar-panel-group">
+      <rect x="18" y="16" width="46" height="28" rx="2" fill="#1a3000" stroke="#f59e0b" stroke-width="1.2"/>
+      <line x1="41" y1="16" x2="41" y2="44" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+      <line x1="18" y1="30" x2="64" y2="30" stroke="#f59e0b" stroke-width="0.5" opacity="0.5"/>
+      <text x="41" y="11" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="6.5" fill="#fcd34d">1× 200W</text>
+    </g>
+    <line x1="41" y1="44" x2="41" y2="58" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="2,2" opacity="0.7"/>
+
+    <!-- Equipment box -->
+    <rect x="8" y="58" width="72" height="58" rx="3" fill="#0a180a" stroke="#4a7a20" stroke-width="1"/>
+    <text x="44" y="70"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#7dd3fc">MPPT · INV</text>
+    <text x="44" y="81"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#4ade80">HAKKO 40L</text>
+    <text x="44" y="92"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5.5" fill="#86efac">100Ah LiFePO₄</text>
+    <text x="44" y="109" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="5" fill="#4a7a20">NEMA 4X</text>
+
+    <!-- Conduit → pond edge -->
+    <line x1="80" y1="82" x2="88" y2="82" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3,2" opacity="0.6"/>
+
+    <!-- Direct airline to center diffuser -->
+    <line x1="88" y1="82" x2="340" y2="103" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.6" class="flow-line"/>
+
+    <!-- Label -->
+    <rect x="152" y="85" width="102" height="12" rx="3" fill="rgba(6,40,20,0.85)" stroke="#34d399" stroke-width="0.7"/>
+    <text x="203" y="94" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="6" fill="#34d399">DIRECT RUN — NO MANIFOLD</text>
+
+    <!-- Diffuser -->
+    <g transform="translate(350,105)">
+      <rect x="-18" y="-6" width="36" height="11" rx="3" fill="#0e3060" stroke="#7dd3fc" stroke-width="1.2"/>
+      <text x="0" y="3" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="6.5" fill="#7dd3fc">DIFFUSER</text>
+      <text x="60" y="3" font-family="Share Tech Mono,monospace" font-size="6" fill="#4a90c4">~18" off bottom</text>
+      <circle class="bubble" cx="-5" cy="-10" r="2" fill="#bfefff" opacity="0.8"/>
+      <circle class="bubble" cx="0"  cy="-12" r="2" fill="#bfefff" opacity="0.8"/>
+      <circle class="bubble" cx="5"  cy="-9"  r="2" fill="#bfefff" opacity="0.8"/>
+    </g>
+  </svg>
+</div>
+</div>
+
+<div class="footer-note">HAKKO 40L · 1× 200W MONO PANEL · 100Ah LiFePO₄ · VICTRON MPPT 75/15 · 300W PURE SINE INVERTER · NEMA 4X ENCLOSURE</div>
+
+</body>
+</html>
+
